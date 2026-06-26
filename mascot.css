@@ -1,0 +1,263 @@
+/* Nudgy mascot — visuals + per-mood animation. Scoped under .nudgy-mascot so it
+   never leaks onto a host page. Only transform/opacity animate (GPU). */
+
+.nudgy-mascot {
+  display: inline-block;
+  width: 96px;
+  height: 96px;
+  line-height: 0;
+}
+.nudgy-mascot .nm-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+/* static fills (kept here so the same SVG markup styles identically anywhere) */
+.nudgy-mascot .nm-body {
+  fill: url(#nmBody);
+}
+.nudgy-mascot .nm-foot,
+.nudgy-mascot .nm-tuft {
+  fill: #6f6cff;
+  stroke: #6f6cff;
+}
+.nudgy-mascot .nm-arm {
+  stroke: #7b7bff;
+}
+.nudgy-mascot .nm-gloss {
+  fill: #ffffff;
+  opacity: 0.22;
+}
+.nudgy-mascot .nm-shadow {
+  fill: rgba(70, 50, 130, 0.16);
+}
+.nudgy-mascot .nm-brows line {
+  stroke: #3a2f7a;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.nudgy-mascot .nm-eyes-happy path,
+.nudgy-mascot .nm-eyes-sleep path {
+  fill: none;
+  stroke: #2c2a3a;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+}
+.nudgy-mascot .nm-mouth path {
+  fill: none;
+  stroke: #2c2a3a;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.nudgy-mascot .nm-zzz text {
+  fill: #8b88a0;
+  font-family: var(--nudgy-font);
+  font-weight: 800;
+}
+.nudgy-mascot .z1 {
+  font-size: 11px;
+}
+.nudgy-mascot .z2 {
+  font-size: 14px;
+}
+.nudgy-mascot .z3 {
+  font-size: 17px;
+}
+
+/* animatable groups spin/scale around their own centre, not the SVG origin */
+.nudgy-mascot .nm-char,
+.nudgy-mascot .nm-eyes-open,
+.nudgy-mascot .nm-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.nudgy-mascot .nm-char {
+  transform-origin: 60px 99px; /* feet — so wiggle/bounce pivot from the ground */
+}
+
+/* ---- default expression: calm, open-eyed, soft smile ---- */
+.nudgy-mascot .nm-eyes-happy,
+.nudgy-mascot .nm-eyes-sleep,
+.nudgy-mascot .nm-brows,
+.nudgy-mascot .nm-cheeks,
+.nudgy-mascot .nm-sparkles,
+.nudgy-mascot .nm-zzz,
+.nudgy-mascot .nm-mouth-smile,
+.nudgy-mascot .nm-mouth-frown {
+  display: none;
+}
+
+/* ---------- IDLE ---------- */
+.nudgy-mascot.mood-idle .nm-char {
+  animation: nm-bob 3s ease-in-out infinite;
+}
+.nudgy-mascot.mood-idle .nm-eyes-open {
+  animation: nm-blink 4.6s ease-in-out infinite;
+}
+
+/* ---------- NUDGE (psst… come back) ---------- */
+.nudgy-mascot.mood-nudge .nm-mouth-soft {
+  display: none;
+}
+.nudgy-mascot.mood-nudge .nm-mouth-frown {
+  display: block;
+}
+.nudgy-mascot.mood-nudge .nm-brows {
+  display: block;
+}
+.nudgy-mascot.mood-nudge .nm-char {
+  animation: nm-wiggle 1.7s ease-in-out infinite;
+}
+.nudgy-mascot.mood-nudge .nm-eyes-open {
+  animation: nm-blink 3.4s ease-in-out infinite;
+}
+
+/* ---------- CHEER (you're doing the thing!) ---------- */
+.nudgy-mascot.mood-cheer .nm-eyes-open {
+  display: none;
+}
+.nudgy-mascot.mood-cheer .nm-eyes-happy {
+  display: block;
+}
+.nudgy-mascot.mood-cheer .nm-mouth-soft {
+  display: none;
+}
+.nudgy-mascot.mood-cheer .nm-mouth-smile {
+  display: block;
+}
+.nudgy-mascot.mood-cheer .nm-cheeks {
+  display: block;
+}
+.nudgy-mascot.mood-cheer .nm-sparkles {
+  display: block;
+}
+.nudgy-mascot.mood-cheer .nm-char {
+  animation: nm-hop 1.3s ease-in-out infinite;
+}
+.nudgy-mascot.mood-cheer .s1 {
+  animation: nm-twinkle 1.4s ease-in-out infinite;
+}
+.nudgy-mascot.mood-cheer .s2 {
+  animation: nm-twinkle 1.4s ease-in-out 0.45s infinite;
+}
+.nudgy-mascot.mood-cheer .s3 {
+  animation: nm-twinkle 1.4s ease-in-out 0.9s infinite;
+}
+
+/* ---------- SLEEP (snoozed) ---------- */
+.nudgy-mascot.mood-sleep .nm-eyes-open {
+  display: none;
+}
+.nudgy-mascot.mood-sleep .nm-eyes-sleep {
+  display: block;
+}
+.nudgy-mascot.mood-sleep .nm-zzz {
+  display: block;
+}
+.nudgy-mascot.mood-sleep .nm-char {
+  animation: nm-breathe 3.6s ease-in-out infinite;
+}
+.nudgy-mascot.mood-sleep .z1 {
+  animation: nm-float 2.6s ease-in-out infinite;
+}
+.nudgy-mascot.mood-sleep .z2 {
+  animation: nm-float 2.6s ease-in-out 0.5s infinite;
+}
+.nudgy-mascot.mood-sleep .z3 {
+  animation: nm-float 2.6s ease-in-out 1s infinite;
+}
+
+/* ---------- keyframes ---------- */
+@keyframes nm-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes nm-blink {
+  0%,
+  90%,
+  100% {
+    transform: scaleY(1);
+  }
+  93%,
+  95% {
+    transform: scaleY(0.08);
+  }
+}
+@keyframes nm-wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-5deg);
+  }
+  75% {
+    transform: rotate(5deg);
+  }
+}
+@keyframes nm-hop {
+  0%,
+  100% {
+    transform: translateY(0) scaleX(1) scaleY(1);
+  }
+  30% {
+    transform: translateY(-9px) scaleX(0.96) scaleY(1.04);
+  }
+  55% {
+    transform: translateY(0) scaleX(1.05) scaleY(0.95);
+  }
+  70% {
+    transform: translateY(0) scaleX(1) scaleY(1);
+  }
+}
+@keyframes nm-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.035);
+  }
+}
+@keyframes nm-twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes nm-float {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.7);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(7px, -14px) scale(1);
+  }
+}
+
+/* reduced motion: keep the expression (mouth/eyes/cheeks), drop the looping motion */
+@media (prefers-reduced-motion: reduce) {
+  .nudgy-mascot .nm-char,
+  .nudgy-mascot .nm-eyes-open,
+  .nudgy-mascot .nm-spark,
+  .nudgy-mascot .nm-zzz text {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,366 @@
+/* Nudgy — progress / stats page. Layout + chart surface only; everything
+   else reuses theme.css tokens + components. */
+
+.nudgy-stats {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px 20px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* sections enter staggered; --nudgy-delay set per-card in JS */
+.nudgy-stats .nudgy-rise {
+  animation-delay: var(--nudgy-delay, 0ms);
+}
+
+/* ---------- 1. header ---------- */
+.nudgy-stats-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 4px 4px 2px;
+}
+.nudgy-stats-mascot {
+  width: 84px;
+  height: 84px;
+  flex: 0 0 auto;
+}
+.nudgy-stats-head-text h1 {
+  font-size: clamp(24px, 5vw, 32px);
+  letter-spacing: -0.01em;
+}
+.nudgy-stats-tagline {
+  margin: 4px 0 0;
+  color: var(--nudgy-muted);
+  font-size: 14px;
+  font-weight: 600;
+  max-width: 46ch;
+}
+
+/* ---------- 2. today card ---------- */
+.nudgy-today {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.nudgy-today-totals {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+}
+.nudgy-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: center;
+  padding: 12px 8px;
+  border-radius: var(--nudgy-r-md);
+  background: var(--nudgy-surface-2);
+}
+.nudgy-stat-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--nudgy-muted);
+}
+.nudgy-stat-num {
+  font-size: clamp(30px, 8vw, 44px);
+  font-weight: 800;
+  line-height: 1;
+}
+.nudgy-stat-good .nudgy-stat-num {
+  color: var(--nudgy-good-deep);
+}
+.nudgy-stat-less .nudgy-stat-num {
+  color: var(--nudgy-accent);
+}
+.nudgy-stat-vs {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--nudgy-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0 2px;
+}
+
+/* goal bar */
+.nudgy-goal-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.nudgy-goal-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13px;
+  font-weight: 700;
+}
+.nudgy-goal-meta {
+  color: var(--nudgy-muted);
+  font-weight: 700;
+}
+.nudgy-today .nudgy-bar {
+  height: 12px;
+}
+
+/* streak */
+.nudgy-streak-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.nudgy-streak-chip {
+  font-weight: 700;
+}
+.nudgy-streak-flame {
+  font-size: 15px;
+  line-height: 1;
+}
+.nudgy-streak-note {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--nudgy-muted);
+}
+
+/* ---------- 3 + 4. trend + chart ---------- */
+.nudgy-trend {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.nudgy-trend-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.nudgy-trend-head h2 {
+  font-size: 18px;
+}
+
+/* legend */
+.nudgy-legend {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.nudgy-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--nudgy-muted);
+}
+.nudgy-legend-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: var(--nudgy-r-pill);
+  flex: 0 0 auto;
+}
+.nudgy-dot-good {
+  background: var(--nudgy-good);
+}
+.nudgy-dot-less {
+  background: var(--nudgy-accent);
+}
+
+/* chart — the SVG is sized in real pixels by JS (1:1 with its viewBox) so
+   rounded corners + labels never distort; it's redrawn on resize. */
+.nudgy-chart-host {
+  width: 100%;
+  min-height: 240px;
+}
+.nudgy-chart {
+  display: block;
+  max-width: 100%;
+  height: 240px;
+}
+.nudgy-chart-baseline {
+  stroke: var(--nudgy-line);
+  stroke-width: 2;
+}
+.nudgy-bar-good {
+  fill: var(--nudgy-good);
+}
+.nudgy-bar-less {
+  fill: var(--nudgy-accent);
+}
+.nudgy-chart-label {
+  fill: var(--nudgy-muted);
+  font-family: var(--nudgy-font);
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.7;
+}
+
+/* reveal: bars grow from the baseline. transform-box keeps the origin in the
+   bar's own box; we anchor to whichever edge sits on the baseline. We start
+   from a tiny scaleY (not 0) plus an opacity fade so the bar is visible as it
+   grows — a deliberate baseline-grow exception to the never-scale(0) rule. */
+.nudgy-bar-reveal {
+  transform-box: fill-box;
+  animation: nudgy-bar-grow 0.3s var(--nudgy-ease-out) both;
+}
+.nudgy-bar-good.nudgy-bar-reveal {
+  transform-origin: bottom; /* baseline is the bar's bottom edge */
+}
+.nudgy-bar-less.nudgy-bar-reveal {
+  transform-origin: top; /* baseline is the bar's top edge */
+}
+@keyframes nudgy-bar-grow {
+  from {
+    transform: scaleY(0.04);
+    opacity: 0;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* ---------- 5. insight card ---------- */
+.nudgy-insight {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.nudgy-insight h2 {
+  font-size: 18px;
+  margin-bottom: 2px;
+}
+.nudgy-insight-line {
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.nudgy-insight-line.good {
+  color: var(--nudgy-good-deep);
+}
+.nudgy-insight-line.warn {
+  color: var(--nudgy-warn);
+}
+.nudgy-insight-line.muted {
+  color: var(--nudgy-muted);
+  font-weight: 700;
+}
+.nudgy-insight-foot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 8px;
+}
+.nudgy-compare {
+  background: var(--nudgy-surface-2);
+  border-radius: var(--nudgy-r-md);
+  padding: 12px 14px;
+}
+.nudgy-compare-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--nudgy-muted);
+  margin-bottom: 4px;
+}
+.nudgy-compare-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.nudgy-compare-now {
+  font-size: 22px;
+  font-weight: 800;
+}
+.nudgy-compare-good .nudgy-compare-now {
+  color: var(--nudgy-good-deep);
+}
+.nudgy-compare-less .nudgy-compare-now {
+  color: var(--nudgy-accent);
+}
+.nudgy-compare-sep {
+  font-size: 11.5px;
+  color: var(--nudgy-muted);
+  font-weight: 700;
+}
+.nudgy-compare-prevrow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 3px;
+}
+.nudgy-compare-prev {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--nudgy-muted);
+}
+.nudgy-compare-prevlabel {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--nudgy-muted);
+  opacity: 0.8;
+}
+
+/* ---------- 6. empty state ---------- */
+.nudgy-empty {
+  padding: 36px 24px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+.nudgy-empty-mascot {
+  width: 110px;
+  height: 110px;
+  margin-bottom: 4px;
+}
+.nudgy-empty h2 {
+  font-size: 20px;
+}
+.nudgy-empty-text {
+  margin: 0;
+  color: var(--nudgy-muted);
+  font-size: 14.5px;
+  font-weight: 600;
+  max-width: 42ch;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 460px) {
+  .nudgy-stats {
+    padding: 20px 14px 44px;
+  }
+  .nudgy-stats-head {
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+  }
+  .nudgy-stats-tagline {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .nudgy-insight-foot {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* reduced motion: drop entrances + bar reveal; keep everything legible */
+@media (prefers-reduced-motion: reduce) {
+  .nudgy-stats .nudgy-rise {
+    animation: none;
+  }
+  .nudgy-bar-reveal {
+    animation: none;
+  }
+}

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <!-- deep glossy background -->
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2128"/>
+      <stop offset="1" stop-color="#0a0d10"/>
+    </linearGradient>
+    <!-- vibrant teal -> green for the arrow -->
+    <linearGradient id="accent" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#16b88a"/>
+      <stop offset="0.55" stop-color="#2dd4a7"/>
+      <stop offset="1" stop-color="#5cf2c4"/>
+    </linearGradient>
+    <linearGradient id="coin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe07a"/>
+      <stop offset="1" stop-color="#f2b84b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.7" cy="0.25" r="0.9">
+      <stop offset="0" stop-color="#2dd4a7" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#2dd4a7" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- panel -->
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)"/>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#glow)"/>
+  <!-- top sheen -->
+  <rect x="4" y="4" width="120" height="58" rx="28" fill="#ffffff" opacity="0.04"/>
+  <!-- subtle inner stroke -->
+  <rect x="5.5" y="5.5" width="117" height="117" rx="26.5" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1.5"/>
+
+  <!-- growth bars rising -->
+  <g filter="url(#soft)">
+    <rect x="26" y="78" width="13" height="22" rx="3" fill="url(#accent)" opacity="0.5"/>
+    <rect x="46" y="66" width="13" height="34" rx="3" fill="url(#accent)" opacity="0.7"/>
+    <rect x="66" y="52" width="13" height="48" rx="3" fill="url(#accent)" opacity="0.85"/>
+    <rect x="86" y="40" width="13" height="60" rx="3" fill="url(#accent)"/>
+  </g>
+
+  <!-- breakout arrow -->
+  <g filter="url(#soft)" fill="none" stroke="url(#accent)" stroke-width="9"
+     stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="26,86 54,60 74,74 102,38"/>
+  </g>
+  <path d="M102 38 l1 24 l-22 -8 z" fill="url(#accent)" filter="url(#soft)"/>
+
+  <!-- coin glint -->
+  <circle cx="40" cy="42" r="11" fill="url(#coin)" filter="url(#soft)"/>
+  <text x="40" y="47.5" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif"
+        font-size="14" font-weight="800" text-anchor="middle" fill="#7a4e09">$</text>
+  <ellipse cx="36" cy="38" rx="4" ry="2.4" fill="#fff" opacity="0.55"/>
+</svg>

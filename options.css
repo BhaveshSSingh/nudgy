@@ -1,0 +1,251 @@
+/* Nudgy — options (full-page settings). Layout only; everything visual reuses
+   theme.css + mascot.css. Motion stays < 300ms, transform/opacity only, with a
+   reduced-motion fallback. */
+
+.nudgy-wrap {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 28px 20px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* a touch more air inside each settings card */
+.nudgy-wrap .nudgy-card {
+  padding: 20px;
+}
+
+/* ---------- header card ---------- */
+.opt-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.opt-head .nudgy-sticker {
+  width: 72px;
+  height: 72px;
+  flex: 0 0 auto;
+}
+.opt-head h1 {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.opt-head .opt-sub {
+  margin: 4px 0 0;
+  color: var(--nudgy-muted);
+  font-size: 13.5px;
+}
+
+/* ---------- generic section bits ---------- */
+.opt-card-title {
+  font-size: 15px;
+  font-weight: 800;
+}
+.opt-help {
+  margin: 4px 0 14px;
+  color: var(--nudgy-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+/* ---------- intrusiveness ---------- */
+.opt-level-desc {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--nudgy-ink);
+  /* fade between levels without moving anything */
+  transition: opacity 0.18s var(--nudgy-ease-out);
+}
+.opt-level-desc b {
+  font-weight: 800;
+}
+
+/* ---------- goal ---------- */
+.opt-goal-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.opt-goal-row .nudgy-input {
+  width: 92px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 15px;
+}
+.opt-goal-row .opt-goal-unit {
+  font-size: 13.5px;
+  color: var(--nudgy-muted);
+}
+.opt-saved {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--nudgy-good-deep);
+  opacity: 0;
+  transition: opacity 0.16s var(--nudgy-ease-out);
+}
+.opt-saved.show {
+  opacity: 1;
+}
+
+/* ---------- editable lists ---------- */
+.opt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.opt-row {
+  display: grid;
+  align-items: center;
+  gap: 8px;
+}
+.opt-row.less {
+  grid-template-columns: 1fr 1fr 40px;
+}
+.opt-row.more {
+  grid-template-columns: 1fr 1fr 1.3fr 40px;
+}
+.opt-row .nudgy-input {
+  min-width: 0; /* let grid cells shrink instead of overflowing */
+  width: 100%;
+}
+
+/* add row sits below with its own button, full width on small screens */
+.opt-addrow {
+  display: grid;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1.5px solid var(--nudgy-line);
+}
+.opt-addrow.less {
+  grid-template-columns: 1fr 1fr auto;
+}
+.opt-addrow.more {
+  grid-template-columns: 1fr 1fr 1.3fr auto;
+}
+.opt-addrow .nudgy-input {
+  min-width: 0;
+  width: 100%;
+}
+
+/* round, fixed 40x40 delete button */
+.opt-del {
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--nudgy-muted);
+}
+.opt-del svg {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (hover: hover) and (pointer: fine) {
+  .opt-del:hover {
+    color: var(--nudgy-bad);
+  }
+}
+
+.opt-empty {
+  font-size: 13px;
+  color: var(--nudgy-muted);
+  padding: 4px 0;
+}
+
+/* inline permission / info note under a list */
+.opt-note {
+  margin-top: 10px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  font-weight: 600;
+  color: var(--nudgy-warn);
+  background: var(--nudgy-surface-2);
+  border-radius: var(--nudgy-r-sm);
+  padding: 9px 12px;
+}
+
+/* ---------- footer (reset actions) ---------- */
+.opt-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.opt-foot .nudgy-btn {
+  flex: 1 1 auto;
+}
+
+/* tiny confirm strip that swaps in over a reset button */
+.opt-confirm {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+  font-size: 13px;
+  font-weight: 700;
+}
+.opt-confirm .opt-confirm-q {
+  flex: 1 1 140px;
+}
+
+/* ---------- small screens: stack list rows ---------- */
+@media (max-width: 520px) {
+  .opt-row.less,
+  .opt-row.more,
+  .opt-addrow.less,
+  .opt-addrow.more {
+    grid-template-columns: 1fr;
+  }
+  .opt-row .opt-del {
+    justify-self: end;
+  }
+  .opt-addrow .nudgy-btn {
+    width: 100%;
+  }
+}
+
+/* staggered entrance for the cards (kept subtle, comprehension-first) */
+.nudgy-wrap > .nudgy-card {
+  animation: nudgy-rise-in 0.34s var(--nudgy-ease-out) both;
+}
+.nudgy-wrap > .nudgy-card:nth-child(1) {
+  animation-delay: 0ms;
+}
+.nudgy-wrap > .nudgy-card:nth-child(2) {
+  animation-delay: 45ms;
+}
+.nudgy-wrap > .nudgy-card:nth-child(3) {
+  animation-delay: 90ms;
+}
+.nudgy-wrap > .nudgy-card:nth-child(4) {
+  animation-delay: 135ms;
+}
+.nudgy-wrap > .nudgy-card:nth-child(5) {
+  animation-delay: 180ms;
+}
+.nudgy-wrap > .nudgy-card:nth-child(6) {
+  animation-delay: 225ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nudgy-wrap > .nudgy-card {
+    animation: none;
+  }
+  .opt-level-desc,
+  .opt-saved {
+    transition: opacity 0.2s ease;
+  }
+}

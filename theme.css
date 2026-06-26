@@ -1,0 +1,321 @@
+/* Nudgy — shared design system. Loaded by every surface:
+   pages via <link>, the in-page mascot via manifest content_scripts.css.
+   Tokens live on BOTH :root (our pages) and #nudgy-root (our injected island
+   on third-party sites) so the same vars resolve in either context without
+   leaking into / inheriting from the host page. */
+
+:root,
+#nudgy-root {
+  /* palette — soft, friendly, cute-maxxed */
+  --nudgy-bg-1: #f4f1ff;
+  --nudgy-bg-2: #fff0f7;
+  --nudgy-surface: #ffffff;
+  --nudgy-surface-2: #f7f5ff;
+  --nudgy-ink: #2c2a3a;
+  --nudgy-muted: #8b88a0;
+  --nudgy-line: #ece9f6;
+
+  --nudgy-primary: #7b7bff;
+  --nudgy-primary-deep: #6a5cff;
+  --nudgy-primary-ink: #ffffff;
+  --nudgy-accent: #ff8fb4;
+  --nudgy-good: #45cf9b;
+  --nudgy-good-deep: #28b985;
+  --nudgy-warn: #ffb13d;
+  --nudgy-bad: #ff6b6b;
+
+  /* concentric radii (outer = inner + padding) */
+  --nudgy-r-lg: 22px;
+  --nudgy-r-md: 16px;
+  --nudgy-r-sm: 11px;
+  --nudgy-r-pill: 999px;
+
+  /* shadows over borders — layered, transparent */
+  --nudgy-shadow-1: 0 1px 2px rgba(74, 64, 140, 0.06),
+    0 4px 12px rgba(74, 64, 140, 0.1);
+  --nudgy-shadow-2: 0 2px 6px rgba(74, 64, 140, 0.08),
+    0 16px 40px rgba(74, 64, 140, 0.18);
+  --nudgy-ring: 0 0 0 3px rgba(123, 123, 255, 0.28);
+
+  --nudgy-font: ui-rounded, "SF Pro Rounded", "Nunito", "Quicksand",
+    system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* one strong custom spring + standard ease-out (never ease-in for UI) */
+  --nudgy-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --nudgy-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- page chrome (popup / options / stats) ---------- */
+.nudgy-page {
+  margin: 0;
+  font-family: var(--nudgy-font);
+  color: var(--nudgy-ink);
+  background: linear-gradient(150deg, var(--nudgy-bg-1), var(--nudgy-bg-2));
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.nudgy-page h1,
+.nudgy-page h2,
+.nudgy-page h3 {
+  text-wrap: balance;
+  margin: 0;
+}
+.nudgy-page p {
+  text-wrap: pretty;
+}
+
+/* ---------- card ---------- */
+.nudgy-card {
+  background: var(--nudgy-surface);
+  border-radius: var(--nudgy-r-lg);
+  box-shadow: var(--nudgy-shadow-1);
+  padding: 16px;
+}
+
+/* ---------- buttons ---------- */
+.nudgy-btn {
+  font: inherit;
+  font-weight: 700;
+  color: var(--nudgy-ink);
+  background: var(--nudgy-surface);
+  border: none;
+  border-radius: var(--nudgy-r-pill);
+  padding: 10px 16px;
+  min-height: 40px; /* hit area */
+  cursor: pointer;
+  box-shadow: var(--nudgy-shadow-1);
+  transition: transform 0.16s var(--nudgy-spring), box-shadow 0.16s
+      var(--nudgy-ease-out), background-color 0.16s var(--nudgy-ease-out);
+  -webkit-user-select: none;
+  user-select: none;
+}
+.nudgy-btn:active {
+  transform: scale(0.96);
+}
+.nudgy-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--nudgy-ring), var(--nudgy-shadow-1);
+}
+.nudgy-btn.primary {
+  color: var(--nudgy-primary-ink);
+  background: linear-gradient(
+    180deg,
+    var(--nudgy-primary),
+    var(--nudgy-primary-deep)
+  );
+}
+.nudgy-btn.good {
+  color: #fff;
+  background: linear-gradient(180deg, var(--nudgy-good), var(--nudgy-good-deep));
+}
+.nudgy-btn.ghost {
+  background: transparent;
+  box-shadow: none;
+  color: var(--nudgy-muted);
+}
+.nudgy-btn.ghost:hover {
+  color: var(--nudgy-ink);
+  background: var(--nudgy-surface-2);
+}
+.nudgy-btn.sm {
+  min-height: 32px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .nudgy-btn:hover {
+    box-shadow: var(--nudgy-shadow-2);
+  }
+}
+
+/* ---------- back / top bar (full-page surfaces) ---------- */
+.nudgy-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  background: color-mix(in srgb, var(--nudgy-bg-1) 70%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.nudgy-back {
+  font: inherit;
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--nudgy-ink);
+  background: var(--nudgy-surface);
+  border: none;
+  border-radius: var(--nudgy-r-pill);
+  padding: 8px 16px 8px 13px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  box-shadow: var(--nudgy-shadow-1);
+  transition: transform 0.16s var(--nudgy-spring), box-shadow 0.16s
+      var(--nudgy-ease-out);
+}
+.nudgy-back span {
+  font-size: 16px;
+  line-height: 1;
+  transition: transform 0.16s var(--nudgy-ease-out);
+}
+.nudgy-back:active {
+  transform: scale(0.96);
+}
+.nudgy-back:focus-visible {
+  outline: none;
+  box-shadow: var(--nudgy-ring), var(--nudgy-shadow-1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .nudgy-back:hover {
+    box-shadow: var(--nudgy-shadow-2);
+  }
+  .nudgy-back:hover span {
+    transform: translateX(-2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nudgy-back:active {
+    transform: none;
+  }
+  .nudgy-back:hover span {
+    transform: none;
+  }
+}
+
+/* ---------- segmented control (intrusiveness, ranges) ---------- */
+.nudgy-seg {
+  display: inline-flex;
+  background: var(--nudgy-surface-2);
+  border-radius: var(--nudgy-r-pill);
+  padding: 4px;
+  gap: 2px;
+}
+.nudgy-seg button {
+  font: inherit;
+  font-weight: 700;
+  font-size: 12.5px;
+  border: none;
+  background: transparent;
+  color: var(--nudgy-muted);
+  border-radius: var(--nudgy-r-pill);
+  padding: 7px 14px;
+  min-height: 34px;
+  cursor: pointer;
+  transition: color 0.16s var(--nudgy-ease-out), background-color 0.16s
+      var(--nudgy-ease-out), transform 0.16s var(--nudgy-spring);
+}
+.nudgy-seg button:active {
+  transform: scale(0.96);
+}
+.nudgy-seg button[aria-pressed="true"] {
+  color: var(--nudgy-primary-ink);
+  background: linear-gradient(
+    180deg,
+    var(--nudgy-primary),
+    var(--nudgy-primary-deep)
+  );
+  box-shadow: var(--nudgy-shadow-1);
+}
+
+/* ---------- chips / list rows / inputs ---------- */
+.nudgy-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--nudgy-surface-2);
+  border-radius: var(--nudgy-r-pill);
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.nudgy-input {
+  font: inherit;
+  color: var(--nudgy-ink);
+  background: var(--nudgy-surface);
+  border: 1.5px solid var(--nudgy-line);
+  border-radius: var(--nudgy-r-sm);
+  padding: 9px 12px;
+  min-height: 40px;
+  box-sizing: border-box;
+  transition: border-color 0.16s var(--nudgy-ease-out), box-shadow 0.16s
+      var(--nudgy-ease-out);
+}
+.nudgy-input:focus-visible {
+  outline: none;
+  border-color: var(--nudgy-primary);
+  box-shadow: var(--nudgy-ring);
+}
+
+/* ---------- progress bar ---------- */
+.nudgy-bar {
+  position: relative;
+  height: 10px;
+  border-radius: var(--nudgy-r-pill);
+  background: var(--nudgy-surface-2);
+  overflow: hidden;
+}
+.nudgy-bar > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: var(--nudgy-r-pill);
+  background: linear-gradient(90deg, var(--nudgy-primary), var(--nudgy-accent));
+  transition: width 0.5s var(--nudgy-ease-out);
+}
+.nudgy-bar.good > span {
+  background: linear-gradient(90deg, var(--nudgy-good), var(--nudgy-good-deep));
+}
+
+/* dynamic numbers never cause layout shift */
+.nudgy-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- shared entrance keyframes ---------- */
+@keyframes nudgy-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+@keyframes nudgy-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+.nudgy-rise {
+  animation: nudgy-rise-in 0.34s var(--nudgy-ease-out) both;
+}
+
+/* reduced motion: keep comprehension fades, drop movement */
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  #nudgy-root {
+    --nudgy-spring: ease;
+  }
+  .nudgy-rise,
+  .nudgy-bar > span {
+    animation: none;
+    transition: opacity 0.2s ease;
+  }
+  .nudgy-btn:active,
+  .nudgy-seg button:active {
+    transform: none;
+  }
+}

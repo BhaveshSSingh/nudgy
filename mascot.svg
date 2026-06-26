@@ -1,0 +1,73 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nudgy">
+  <title>Nudgy</title>
+  <desc>Nudgy — a friendly periwinkle mascot on a soft lavender-to-pink rounded square.</desc>
+  <defs>
+    <!-- soft rounded-square icon background: lavender -> pink -->
+    <linearGradient id="bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#efe9ff"/>
+      <stop offset="52%" stop-color="#f6ecfb"/>
+      <stop offset="100%" stop-color="#ffe1ee"/>
+    </linearGradient>
+    <!-- subtle top sheen on the tile -->
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="42%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <!-- periwinkle body, same stops as mascot.js -->
+    <radialGradient id="body" cx="38%" cy="30%" r="82%">
+      <stop offset="0%" stop-color="#aeb2ff"/>
+      <stop offset="55%" stop-color="#8b8bff"/>
+      <stop offset="100%" stop-color="#6f6cff"/>
+    </radialGradient>
+    <!-- soft pink cheeks -->
+    <radialGradient id="cheek" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff9ec0"/>
+      <stop offset="100%" stop-color="#ff9ec0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- tile -->
+  <rect x="4" y="4" width="120" height="120" rx="30" ry="30" fill="url(#bg)"/>
+  <rect x="4" y="4" width="120" height="120" rx="30" ry="30" fill="url(#sheen)"/>
+
+  <!-- Nudgy, calm/idle expression, centered. Source character lives in a 120 box
+       (x 26-94, y 7-99); shifted +4,+8 to sit nicely inside the 128 tile. -->
+  <g transform="translate(4,8)">
+    <!-- contact shadow -->
+    <ellipse cx="60" cy="107" rx="30" ry="6" fill="#46328229" />
+
+    <!-- feet -->
+    <ellipse cx="49" cy="99" rx="9" ry="6" fill="#6f6cff"/>
+    <ellipse cx="71" cy="99" rx="9" ry="6" fill="#6f6cff"/>
+
+    <!-- body -->
+    <path d="M60 15 C84 15 94 33 94 58 C94 84 80 99 60 99 C40 99 26 84 26 58 C26 33 36 15 60 15 Z" fill="url(#body)"/>
+    <!-- glossy highlight -->
+    <ellipse cx="47" cy="39" rx="16" ry="11" fill="#ffffff" opacity="0.22"/>
+    <!-- little tuft -->
+    <path d="M60 15 C57 7 65 4 67 11" fill="none" stroke="#6f6cff" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- arms -->
+    <path d="M28 63 q-11 2 -13 13" fill="none" stroke="#7b7bff" stroke-width="7" stroke-linecap="round"/>
+    <path d="M92 63 q11 2 13 13" fill="none" stroke="#7b7bff" stroke-width="7" stroke-linecap="round"/>
+
+    <!-- cheeks -->
+    <circle cx="40" cy="73" r="7" fill="url(#cheek)"/>
+    <circle cx="80" cy="73" r="7" fill="url(#cheek)"/>
+
+    <!-- eyes (open, with highlights) -->
+    <g transform="translate(45,60)">
+      <ellipse rx="6.5" ry="8" fill="#fff"/>
+      <circle cy="1.5" r="4" fill="#2c2a3a"/>
+      <circle cx="-1.6" cy="-1.4" r="1.7" fill="#fff"/>
+    </g>
+    <g transform="translate(75,60)">
+      <ellipse rx="6.5" ry="8" fill="#fff"/>
+      <circle cy="1.5" r="4" fill="#2c2a3a"/>
+      <circle cx="-1.6" cy="-1.4" r="1.7" fill="#fff"/>
+    </g>
+
+    <!-- soft smile -->
+    <path d="M53 78 Q60 83 67 78" fill="none" stroke="#2c2a3a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

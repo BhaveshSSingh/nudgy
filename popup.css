@@ -1,0 +1,142 @@
+/* Nudgy popup — layout only. Components/colors/motion come from theme.css +
+   mascot.css. Numbers use .nudgy-num (tabular-nums) so countdowns don't jitter.
+   Radii stay concentric: card uses --nudgy-r-lg, inner surfaces --nudgy-r-md. */
+
+.nudgy-popup {
+  width: 320px;
+  box-sizing: border-box;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ---------- header ---------- */
+.np-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.np-mascot {
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;
+}
+.np-titles {
+  min-width: 0; /* let caption wrap instead of overflowing */
+}
+.np-word {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  line-height: 1.1;
+}
+.np-caption {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--nudgy-muted);
+  line-height: 1.3;
+}
+
+/* ---------- today card ---------- */
+.np-today {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.np-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.np-stat {
+  background: var(--nudgy-surface-2);
+  border-radius: var(--nudgy-r-md);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.np-stat-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: var(--nudgy-muted);
+}
+.np-stat-num {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.np-stat-good .np-stat-num {
+  color: var(--nudgy-good-deep);
+}
+.np-stat-less .np-stat-num {
+  color: var(--nudgy-ink);
+}
+
+.np-bar {
+  height: 10px;
+}
+
+.np-goal {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.np-goal-text {
+  color: var(--nudgy-muted);
+}
+.np-streak {
+  color: var(--nudgy-ink);
+  white-space: nowrap;
+}
+
+/* ---------- snooze row ---------- */
+.np-snooze {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.np-snooze-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--nudgy-muted);
+}
+.np-snooze-btns {
+  display: flex;
+  gap: 6px;
+}
+.np-snooze-live {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--nudgy-ink);
+}
+.np-countdown {
+  font-weight: 800;
+}
+
+/* ---------- primary action ---------- */
+.np-do {
+  width: 100%;
+}
+.np-do[disabled] {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* ---------- footer ---------- */
+.np-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* reduced motion handled centrally by theme.css (.nudgy-rise + bar span);
+   nothing surface-specific to override here. */
